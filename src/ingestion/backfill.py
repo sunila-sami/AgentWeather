@@ -11,7 +11,7 @@ from features import make_features
 
 LAT, LON = 31.5497, 74.3436  # Lahore
 TZ = "Asia/Karachi"
-MONTHS_BACK = 6
+MONTHS_BACK = 24
 
 WEATHER_URL = "https://historical-forecast-api.open-meteo.com/v1/forecast"
 AIR_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
