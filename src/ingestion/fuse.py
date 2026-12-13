@@ -47,6 +47,11 @@ def fuse():
     df["aqi_fused"] = aqicn_vals.fillna(df["us_aqi"])
     df["aqi_source"] = np.where(aqicn_vals.notna(), "aqicn", "open_meteo")
 
+
+    # Flag hours where the sources disagree a lot (data-quality signal)
+    df["aqi_gap"] = (aqicn_vals - df["us_aqi"]).abs()
+    df["sources_disagree"] = df["aqi_gap"] > 75
+
     return df, status
 
 
