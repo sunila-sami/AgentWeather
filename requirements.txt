@@ -8,3 +8,8 @@ pyarrow
 jupyter
 matplotlib
 seaborn
+ipykernel
+scikit-learn
+statsmodels
+torch
+joblib
