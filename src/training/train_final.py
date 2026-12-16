@@ -8,6 +8,7 @@ from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_squared_error
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from load_data import load_training_data
 
 # target column -> the "now" column (the model learns the change from it)
 TARGETS = {
@@ -56,7 +57,8 @@ def register(target, entry, new_score, valid, table):
 
 
 if __name__ == "__main__":
-    df = pd.read_parquet("data/training.parquet").sort_values("time").reset_index(drop=True)
+    df, source = load_training_data()
+    print("Training data source:", source)
     cut = int(len(df) * 0.8)  # time-based split
     train, valid = df.iloc[:cut], df.iloc[cut:]
     x_cols = [c for c in df.columns
