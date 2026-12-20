@@ -258,3 +258,27 @@ with tab4:
         else:
             st.dataframe(failed[["logged_at", "agent", "model", "response", "latency_s"]],
                          use_container_width=True, hide_index=True)
+# ---------------- Footer ----------------
+st.markdown(
+    """
+    <div style="margin-top:40px; padding:22px 26px; border-radius:16px; color:white;
+         background:linear-gradient(120deg,#1E3A8A,#2563EB 50%,#0EA5E9);
+         text-align:center; box-shadow:0 4px 14px rgba(0,0,0,.15);">
+      <div style="font-size:1.1rem; font-weight:700;">🌤️ AgentWeather: Lahore</div>
+      <div style="font-size:.95rem; margin-top:4px; opacity:.95;">by <b>Sunila Sami</b></div>
+      <div style="opacity:.92; margin-top:8px;">
+        24-hour forecasts for AQI, temperature, rain, humidity, UV and wind,
+        written and monitored by a LangGraph agent team.
+      </div>
+      <div style="margin-top:12px; font-size:.85rem; opacity:.9;">
+        Data: Open-Meteo · OpenWeather · AQICN &nbsp;|&nbsp;
+        Stack: Hopsworks · scikit-learn · LangGraph · Groq · GitHub Actions · Streamlit
+      </div>
+      <div style="margin-top:10px; font-size:.78rem; opacity:.8;">
+        Forecasts are model estimates and not official warnings.
+        Check local authorities for health advice.
+      </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
