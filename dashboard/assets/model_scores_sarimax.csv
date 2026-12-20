@@ -1,0 +1,7 @@
+metric,model,RMSE,MAE,R2
+temperature_2m,naive,1.464,1.037,0.941
+temperature_2m,sarimax,1.379,0.969,0.947
+relative_humidity_2m,naive,7.374,5.377,0.771
+relative_humidity_2m,sarimax,6.669,4.957,0.813
+us_aqi,naive,27.974,20.271,0.556
+us_aqi,sarimax,20.518,14.247,0.761

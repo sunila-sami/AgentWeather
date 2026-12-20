@@ -1,0 +1,10 @@
+target,model,val_rmse,decision
+target_aqi,-,23.542,kept old model (old 23.472 <= new 23.542)
+target_temp,-,1.376,kept old model (old 1.376 <= new 1.376)
+target_rain_mm,-,0.527,kept old model (old 0.527 <= new 0.527)
+target_humidity,-,6.867,kept old model (old 6.867 <= new 6.867)
+target_uv,-,0.429,kept old model (old 0.429 <= new 0.429)
+target_wind_speed,-,2.609,kept old model (old 2.607 <= new 2.609)
+target_wind_sin,-,0.656,kept old model (old 0.656 <= new 0.656)
+target_wind_cos,-,0.559,kept old model (old 0.559 <= new 0.559)
+target_rain_flag,-,0.241,kept old model (old 0.241 <= new 0.241)

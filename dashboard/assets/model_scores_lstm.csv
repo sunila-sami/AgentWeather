@@ -1,0 +1,9 @@
+target,model,RMSE,MAE,R2
+target_aqi,lstm,26.726,20.776,0.592
+target_temp,lstm,1.893,1.383,0.903
+target_rain_mm,lstm,0.764,0.272,-0.26
+target_humidity,lstm,9.032,6.879,0.657
+target_uv,lstm,0.601,0.286,0.934
+target_wind_speed,lstm,3.212,2.427,-0.447
+target_wind_sin,lstm,0.735,0.594,0.062
+target_wind_cos,lstm,0.592,0.48,0.098
