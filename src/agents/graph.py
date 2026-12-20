@@ -54,6 +54,14 @@ graph = builder.compile()
 
 if __name__ == "__main__":
     result = graph.invoke({})
+    import json
+    os_makedirs = __import__("os").makedirs
+    os_makedirs("data", exist_ok=True)
+    keys = ["forecast", "alerts", "alert_text", "alert_source",
+            "report", "report_source", "drift_events", "drift_action"]
+    with open("data/latest_run.json", "w", encoding="utf-8") as fh:
+        json.dump({"generated_at": pd.Timestamp.now(tz="Asia/Karachi").isoformat(),
+                   **{k: result.get(k) for k in keys}}, fh, default=str)
     print("\n=== ALERTS (" + result["alert_source"] + ") ===")
     print(result["alert_text"])
     print("\n=== REPORT (" + result["report_source"] + ") ===")

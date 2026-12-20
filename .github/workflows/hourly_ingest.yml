@@ -6,13 +6,13 @@ on:
     - cron: "0 * * * *"
 
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -24,6 +24,8 @@ jobs:
 
       - run: pip install -r requirements-agents.txt
 
+      - run: mkdir -p data models
+
       - name: Ingest and upload features
         run: python src/ingestion/store_features.py
         env:
@@ -32,6 +34,15 @@ jobs:
           OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
           AQICN_TOKEN: ${{ secrets.AQICN_TOKEN }}
 
+      - name: Download the models from the Model Registry
+        run: python -c "import sys; sys.path.insert(0,'src/agents'); from model_store import ensure_models; ensure_models()"
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+
+      - name: Check the models are there
+        run: ls -la models
+
       - name: Run agents (forecast, alert, report, drift)
         run: python src/agents/graph.py
         env:
@@ -39,3 +50,16 @@ jobs:
           HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Export dashboard data
+        run: python src/agents/export_dashboard_data.py
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+
+      - name: Commit dashboard data
+        run: |
+          git config user.name "agentweather-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add dashboard/live
+          git diff --cached --quiet || (git commit -m "Update dashboard data [skip ci]" && git pull --rebase && git push)
