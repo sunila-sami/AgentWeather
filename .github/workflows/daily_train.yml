@@ -1,0 +1,41 @@
+name: Daily training
+
+on:
+  workflow_dispatch:      # the Drift Agent starts this
+  schedule:
+    - cron: "30 2 * * *"  # once a day
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-agents.txt
+
+      - run: pip install -r requirements-agents.txt
+
+      - run: mkdir -p data models
+
+      - name: Download the current models (so a new model must beat them)
+        run: python -c "import sys; sys.path.insert(0,'src/agents'); from model_store import ensure_models; ensure_models()"
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+
+      - name: Train and compare with the current models
+        run: python src/training/train_final.py
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+
+      - name: Upload only the models that improved
+        run: python src/training/register_models.py
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}

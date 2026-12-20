@@ -49,6 +49,17 @@ def rmse(y, p):
 
 def recently_triggered():
     # Do not start training more than once every 24 hours
+    token, repo = os.getenv("GITHUB_TOKEN"), os.getenv("GITHUB_REPOSITORY")
+    if token and repo:
+        r = requests.get(
+            f"https://api.github.com/repos/{repo}/actions/workflows/daily_train.yml/runs",
+            headers={"Authorization": f"Bearer {token}"}, params={"per_page": 1}, timeout=30)
+        runs = r.json().get("workflow_runs", []) if r.ok else []
+        if not runs:
+            return False
+        last = pd.Timestamp(runs[0]["created_at"])
+        return (pd.Timestamp.now(tz="UTC") - last) < pd.Timedelta(hours=24)
+
     path = "data/logs/drift_log.csv"
     if not os.path.exists(path):
         return False
@@ -58,7 +69,6 @@ def recently_triggered():
         return False
     last = pd.to_datetime(d["logged_at"]).max()
     return (pd.Timestamp.now(tz="Asia/Karachi") - last) < pd.Timedelta(hours=24)
-
 
 def trigger_training():
     token, repo = os.getenv("GITHUB_TOKEN"), os.getenv("GITHUB_REPOSITORY")

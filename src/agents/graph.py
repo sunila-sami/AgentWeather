@@ -62,3 +62,8 @@ if __name__ == "__main__":
     for e in result["drift_events"]:
         print(e)
     print("Action:", result["drift_action"])
+    try:
+        from logs_store import sync_logs
+        sync_logs()
+    except Exception as e:
+        print("Log sync failed:", str(e)[:200])
