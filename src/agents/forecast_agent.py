@@ -4,6 +4,7 @@ import sys
 import joblib
 import numpy as np
 import pandas as pd
+from model_store import ensure_models  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "src", "ingestion"))

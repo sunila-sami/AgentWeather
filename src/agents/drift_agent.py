@@ -5,7 +5,7 @@ import joblib
 import numpy as np
 import pandas as pd
 import requests
-
+from model_store import ensure_models  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "src", "ingestion"))
 
@@ -72,6 +72,7 @@ def trigger_training():
 
 
 def run_drift():
+    ensure_models()
     train = pd.read_parquet("data/training.parquet").sort_values("time").reset_index(drop=True)
     valid = train.iloc[int(len(train) * 0.8):]
 
