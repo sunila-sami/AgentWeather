@@ -1,0 +1,11 @@
+requests
+pandas
+numpy
+python-dotenv
+hopsworks[python]
+deltalake
+pyarrow
+confluent-kafka
+scikit-learn
+joblib
+langgraph
