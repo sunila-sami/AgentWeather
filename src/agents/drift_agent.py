@@ -8,11 +8,12 @@ import requests
 from model_store import ensure_models  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "src", "ingestion"))
-
+sys.path.insert(0, os.path.join(ROOT, "src", "training"))
 from backfill import TARGET_COLS, make_targets  # noqa: E402
 from fetch_data import fetch_air_quality, fetch_weather  # noqa: E402
 from features import make_features  # noqa: E402
 from impute import impute  # noqa: E402
+from load_data import load_training_data  # noqa: E402
 from logs import log_decision, log_rows  # noqa: E402
 
 DATA_FEATURES = ["us_aqi", "pm2_5", "temperature_2m",
@@ -83,7 +84,7 @@ def trigger_training():
 
 def run_drift():
     ensure_models()
-    train = pd.read_parquet("data/training.parquet").sort_values("time").reset_index(drop=True)
+    train, _ = load_training_data()
     valid = train.iloc[int(len(train) * 0.8):]
 
     # Recent live data: last 10 days, with features and (where known) targets
