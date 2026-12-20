@@ -1,0 +1,22 @@
+logged_at,agent,model,prompt,response,latency_s,status
+2026-12-20 13:47:03+00:00,report,openai/gpt-oss-20b,"Write a short news-style weather report (110 to 150 words) for Lahore, Pakistan, like a TV presenter. Use only these facts and do not invent numbers. Describe temperature honestly: below 15 C is cold, 15 to 25 C is mild, above 35 C is hot. Do not call the weather hot, muggy or warm unless the facts say so.
+Facts for the next 24 hours: {'aqi_peak': 205, 'aqi_avg': 189, 'temp_min': 9.1, 'temp_max': 18.8, 'rain_prob_max': 2, 'rain_mm_total': 0.6, 'humidity_avg': 78, 'uv_max': 3.7, 'wind_max': 5, 'wind_from': 'north-west'}
+Active alerts: AQI: Very Unhealthy","Good evening, Lahore. I’m [Your Name] with the latest weather update for the next 24 hours. The temperature will swing from a chilly 9.1 °C in the early morning to a mild 18.8 °C by late afternoon, so expect a cool start and a comfortably mild finish. Rain is unlikely, with a maximum probability of just 2 % and a total of only 0.6 mm forecasted. Humidity will stay high at an average of 78 %, so the air will feel a bit damp. The UV index tops out at 3.7, so a light sunscreen is sufficient if you’re outdoors. Winds will be gentle, peaking at 5 km/h from the north‑west. 
+
+Please note the Air Quality Index is currently Very Unhealthy, with a peak of 205 and an average of 189. Residents are advised to limit outdoor activities and keep windows closed. Stay safe and enjoy your evening, Lahore.",0.81,ok
+2026-12-20 13:47:02+00:00,alert,openai/gpt-oss-20b,"You write public weather alerts for Lahore, Pakistan. Hazards in the next 24 hours: AQI: Very Unhealthy (peak 204.9 ). For each hazard write 3 short lines headed 'General public:', 'Sensitive groups:' and 'Outdoor workers:'. Use simple words. Do not invent numbers.","**Air Quality Alert – Very Unhealthy (Peak AQI 204.9)**  
+
+**General public:**  
+- Stay indoors as much as possible.  
+- Keep windows and doors closed.  
+- Use air purifiers if you have them.  
+
+**Sensitive groups:**  
+- People with asthma, allergies, or heart/lung problems should avoid outdoor activities.  
+- Pregnant women and young children should limit time outside.  
+- Use medication as prescribed and seek medical help if symptoms worsen.  
+
+**Outdoor workers:**  
+- Reduce outdoor work time and take frequent breaks indoors.  
+- Wear a mask that can filter fine particles (N95 or better).  
+- Stay hydrated and monitor your breathing; stop work if you feel short of breath.",0.39,ok
