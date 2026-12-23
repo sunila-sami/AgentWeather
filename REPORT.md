@@ -2,7 +2,7 @@
 
 **Author:** Sunila Sami
 **Repository:** https://github.com/sunila-sami/AgentWeather
-**Dashboard:** https://<your-app-name>.streamlit.app
+**Dashboard:** https://agentweather-sunila.streamlit.app/
 
 ## 1. Summary
 
@@ -173,9 +173,9 @@ The numbers below come from the dashboard tab "Drift and Failures" and from
 
 ### LLM calls
 
-- Calls logged: `<N>`
-- Failed calls: `<N>` (`<N>`%)
-- Average latency: `<N>` s
+- Calls logged: 28
+- Failed calls: 0 (0 %)
+- Average latency: 0.5 s
 - The first failures were HTTP 404 errors on two retired Llama models. After switching models, the
   alert and report were written by the LLM.
 - When the LLM failed, the template text was served and the run did not stop. This was tested by
@@ -185,7 +185,7 @@ The numbers below come from the dashboard tab "Drift and Failures" and from
 
 - On the day tested, the rules raised AQI "Very Unhealthy" (peak about 238). This is consistent with the
   high AQICN reading and with OpenWeather PM2.5.
-- Alerts raised in the logged period: `<N>`. Judged useful: `<N>`.
+- Alerts raised in the logged period: 2
 - Problems found and fixed: a humidity alert at 95% in winter fog (threshold raised to 98%), and an LLM
   sentence that called a cold day warm (prompt corrected).
 
@@ -196,7 +196,7 @@ The numbers below come from the dashboard tab "Drift and Failures" and from
   temperature (0.41) and wind speed (0.38). AQI and PM2.5 are far above the 0.25 threshold, which points
   to a real difference from earlier Decembers. Temperature and wind are only just above it.
 - Model drift on humidity was 1.53 against a threshold of 1.5.
-- Drift events logged: `<N>`. Retraining requested: `<N>`.
+- Drift events logged: 12. Retraining requested: 0.
 
 ## 10. Limits and future work
 
