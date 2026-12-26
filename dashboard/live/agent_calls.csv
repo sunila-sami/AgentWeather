@@ -1,14 +1,24 @@
 logged_at,agent,model,prompt,response,latency_s,status
-2026-12-25 22:00:18+00:00,report,openai/gpt-oss-20b,"Write a short news-style weather report (110 to 150 words) for Lahore, Pakistan, like a TV presenter. Use only these facts and do not invent numbers. Describe temperature honestly: below 15 C is cold, 15 to 25 C is mild, above 35 C is hot. Do not call the weather hot, muggy or warm unless the facts say so.
-Facts for the next 24 hours: {'aqi_peak': 240, 'aqi_avg': 187, 'temp_min': 11.4, 'temp_max': 17.1, 'rain_prob_max': 9, 'rain_mm_total': 7.7, 'humidity_avg': 84, 'uv_max': 2.9, 'wind_max': 8, 'wind_from': 'north-east'}
-Active alerts: AQI: Very Unhealthy","Good evening, Lahore. I’m here with your 24‑hour weather update. Today’s temperature will stay in the mild range, with a low of 11.4 °C and a high of 17.1 °C – comfortably cool for the season. Humidity remains high at an average of 84 %, so it will feel a bit damp, but there is no mention of it being muggy or warm. Rainfall is expected to be light, with a maximum probability of 9 % and a total of 7.7 mm forecasted. Winds will come from the north‑east, peaking at 8 km/h, and the UV index will stay low, topping out at 2.9. 
+2026-12-26 02:23:02+00:00,report,openai/gpt-oss-20b,"Write a short news-style weather report (110 to 150 words) for Lahore, Pakistan, like a TV presenter. Use only these facts and do not invent numbers. Describe temperature honestly: below 15 C is cold, 15 to 25 C is mild, above 35 C is hot. Do not call the weather hot, muggy or warm unless the facts say so.
+Facts for the next 24 hours: {'aqi_peak': 197, 'aqi_avg': 176, 'temp_min': 11.9, 'temp_max': 17.1, 'rain_prob_max': 12, 'rain_mm_total': 8.6, 'humidity_avg': 84, 'uv_max': 2.9, 'wind_max': 8, 'wind_from': 'north-east'}
+Active alerts: AQI: Unhealthy","Good evening, Lahore. I’m [Name] with your 24‑hour weather update. Today’s temperature will swing from a chilly 11.9 °C in the early hours to a mild 17.1 °C by late afternoon. The air quality index has peaked at 197, placing it in the “Unhealthy” category, so residents are advised to limit outdoor activities and keep windows closed. The average AQI for the day is 176, still above the safe threshold. Rain is unlikely, with a maximum probability of just 12 % and a total expected rainfall of 8.6 mm. Humidity will hover around 84 %, making the air feel a bit damp. UV exposure remains low, with a maximum index of 2.9. Winds will come from the north‑east, reaching up to 8 km/h. Stay safe and enjoy the mild, cool evening.",0.41,ok
+2026-12-26 02:23:02+00:00,alert,openai/gpt-oss-20b,"You write public weather alerts for Lahore, Pakistan. Hazards in the next 24 hours: AQI: Unhealthy (peak 196.8 ). For each hazard write 3 short lines headed 'General public:', 'Sensitive groups:' and 'Outdoor workers:'. Use simple words. Do not invent numbers.","**Air Quality Alert – Lahore (Next 24 Hours)**  
+*Hazard: Air Quality Index (AQI) – Unhealthy (peak 196.8)*  
 
-However, air quality is a concern. The AQI is projected to reach a peak of 240, with an average of 187. This falls into the “Very Unhealthy” alert category, so residents should take precautions, especially those with respiratory issues. Stay safe and enjoy the mild weather, but keep that mask handy.",0.56,ok
-2026-12-25 22:00:18+00:00,alert,openai/gpt-oss-20b,"You write public weather alerts for Lahore, Pakistan. Hazards in the next 24 hours: AQI: Very Unhealthy (peak 240.0 ). For each hazard write 3 short lines headed 'General public:', 'Sensitive groups:' and 'Outdoor workers:'. Use simple words. Do not invent numbers.","**Hazard: Air Quality Index (AQI) – Very Unhealthy (peak 240.0)**  
+- **General public:**  
+  • Stay indoors as much as possible.  
+  • Keep windows and doors closed.  
+  • Use air‑purifying devices if you have them.  
 
-- **General public:** Stay indoors. Keep windows closed. Use air purifiers if you have them.  
-- **Sensitive groups:** People with asthma, allergies, heart or lung problems should avoid outdoor activities.  
-- **Outdoor workers:** Wear a mask and limit time outside. Take frequent breaks in a clean area.",0.29,ok
+- **Sensitive groups:**  
+  • People with asthma, allergies, or heart/lung problems should avoid outdoor activities.  
+  • Pregnant women and young children should limit time outside.  
+  • Keep medication handy and seek medical help if symptoms worsen.  
+
+- **Outdoor workers:**  
+  • Wear a mask that covers nose and mouth.  
+  • Take frequent breaks in shaded, cleaner areas.  
+  • Monitor your breathing; stop work if you feel short of breath.",0.34,ok
 2026-12-25 16:40:26+00:00,report,openai/gpt-oss-20b,"Write a short news-style weather report (110 to 150 words) for Lahore, Pakistan, like a TV presenter. Use only these facts and do not invent numbers. Describe temperature honestly: below 15 C is cold, 15 to 25 C is mild, above 35 C is hot. Do not call the weather hot, muggy or warm unless the facts say so.
 Facts for the next 24 hours: {'aqi_peak': 365, 'aqi_avg': 224, 'temp_min': 11.4, 'temp_max': 17.1, 'rain_prob_max': 6, 'rain_mm_total': 5.5, 'humidity_avg': 84, 'uv_max': 2.9, 'wind_max': 8, 'wind_from': 'north-east'}
 Active alerts: AQI: Hazardous","Good evening, Lahore. I’m here with your 24‑hour weather update. The temperature will stay on the cooler side, ranging from a low of 11.4 °C to a high of 17.1 °C – comfortably below 15 °C, so it’s a cold day for us. Humidity remains high, averaging 84 %, so the air feels a bit damp. Wind will come from the north‑east, peaking at 8 km/h. The UV index tops out at 2.9, so a light sunscreen is sufficient. Rain is unlikely, with a maximum probability of just 6 % and a total expected rainfall of 5.5 mm. However, the air quality is a concern: the AQI peaks at 365, classified as hazardous, with an average of 224. Please keep indoor air filters on and limit outdoor activities if you have respiratory sensitivities. Stay safe and enjoy the cooler weather tonight.",0.47,ok
