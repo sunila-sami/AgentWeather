@@ -1,8 +1,8 @@
 logged_at,agent,decision,reason
-2026-12-27 00:52:53+00:00,drift,3 drift event(s),"drift found, training already requested in the last 24 hours"
-2026-12-27 00:52:46+00:00,report,report written,"written by llm:openai/gpt-oss-20b, 1 alert(s)"
-2026-12-27 00:52:45+00:00,alert,1 alert(s) triggered,AQI: Very Unhealthy (peak 280.2 ); text written by llm:openai/gpt-oss-20b
-2026-12-27 00:52:45+00:00,forecast,forecast created,"24 hours, from 2026-12-27 06:00:00 to 2026-12-28 05:00:00"
+2026-12-27 07:21:21+00:00,drift,3 drift event(s),"drift found, training already requested in the last 24 hours"
+2026-12-27 07:19:04+00:00,report,report written,"written by llm:openai/gpt-oss-20b, 1 alert(s)"
+2026-12-27 07:19:03+00:00,alert,1 alert(s) triggered,AQI: Hazardous (peak 317.5 ); text written by llm:openai/gpt-oss-20b
+2026-12-27 07:19:03+00:00,forecast,forecast created,"24 hours, from 2026-12-27 13:00:00 to 2026-12-28 12:00:00"
 2026-12-26 16:32:03+00:00,drift,3 drift event(s),"drift found, training already requested in the last 24 hours"
 2026-12-26 16:29:47+00:00,report,report written,"written by llm:openai/gpt-oss-20b, 1 alert(s)"
 2026-12-26 16:29:46+00:00,alert,1 alert(s) triggered,AQI: Unhealthy (peak 187.8 ); text written by llm:openai/gpt-oss-20b
