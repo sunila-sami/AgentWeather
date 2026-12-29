@@ -1,7 +1,7 @@
 logged_at,metric,drift_type,score,threshold,action
-2026-12-28 17:56:30+00:00,target_aqi,model,2.482,1.5,"drift found, training already requested in the last 24 hours"
-2026-12-28 17:56:30+00:00,relative_humidity_2m,data,0.675,0.25,"drift found, training already requested in the last 24 hours"
-2026-12-28 17:56:30+00:00,us_aqi,data,0.441,0.25,"drift found, training already requested in the last 24 hours"
+2026-12-29 02:01:26+00:00,target_aqi,model,2.484,1.5,"drift found, training already requested in the last 24 hours"
+2026-12-29 02:01:26+00:00,relative_humidity_2m,data,0.704,0.25,"drift found, training already requested in the last 24 hours"
+2026-12-29 02:01:26+00:00,us_aqi,data,1.091,0.25,"drift found, training already requested in the last 24 hours"
 2026-12-28 06:42:43+00:00,target_aqi,model,2.505,1.5,"drift found, training already requested in the last 24 hours"
 2026-12-28 06:42:43+00:00,us_aqi,data,0.532,0.25,"drift found, training already requested in the last 24 hours"
 2026-12-28 06:42:43+00:00,relative_humidity_2m,data,0.678,0.25,"drift found, training already requested in the last 24 hours"
